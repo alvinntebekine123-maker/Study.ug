@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyUg - Learn Today, Lead Tomorrow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- WELCOME SCREEN -->
+<div id="welcomeScreen">
+    <h1>📚 StudyUg</h1>
+    <p>Learn Today, Lead Tomorrow!</p>
+    <button id="enterBtn">TAP TO ENTER</button>
+    <p class="small">Welcome to the future of learning.</p>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="app" class="hidden">
+
+<header>
+    <h1>📚 StudyUg</h1>
+    <p>Learn Today, Lead Tomorrow!</p>
+</header>
+
+<nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('register')">Register</button>
+    <button onclick="showPage('login')">Login</button>
+    <button onclick="showPage('lessons')">Lessons</button>
+    <button onclick="showPage('papers')">Past Papers</button>
+    <button onclick="showPage('founder')">Founder</button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="page">
+    <h2>Welcome to StudyUg 🇺🇬</h2>
+    <p>Your online learning platform for Uganda and Africa.</p>
+
+    <div class="cards">
+        <div class="card">📖<h3>Study</h3>
+            <p>Learn different subjects.</p></div>
+
+        <div class="card">🎥<h3>Video Lessons</h3>
+            <p>Find educational videos.</p></div>
+
+        <div class="card">📝<h3>Past Papers</h3>
+            <p>Access revision materials.</p></div>
+
+        <div class="card">👨‍🏫<h3>Teachers</h3>
+            <p>Share learning materials.</p></div>
+    </div>
+
+    <button onclick="showPage('register')">GET STARTED</button>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="page hidden">
+    <h2>Create Your Account</h2>
+
+    <form id="registerForm">
+
+        <label>Who are you?</label>
+        <select id="role" required>
+            <option value="">Select role</option>
+            <option value="Student">Student</option>
+            <option value="Teacher">Teacher</option>
+        </select>
+
+        <label>Full Name</label>
+        <input id="fullName" type="text" required>
+
+        <label>Country</label>
+        <select id="country" required>
+            <option value="">Choose country</option>
+            <option>Uganda</option>
+            <option>Rwanda</option>
+            <option>Kenya</option>
+            <option>Tanzania</option>
+            <option>South Sudan</option>
+            <option>DR Congo</option>
+            <option>Other</option>
+        </select>
+
+        <div id="studentFields" class="hidden">
+            <label>Level</label>
+            <select id="level">
+                <option value="">Select level</option>
+                <option>Primary</option>
+                <option>O-Level</option>
+                <option>A-Level</option>
+                <option>Technical / Vocational</option>
+                <option>Business / Institution</option>
+                <option>University</option>
+            </select>
+
+            <label>Class / Year</label>
+            <select id="studentClass"></select>
+        </div>
+
+        <div id="teacherFields" class="hidden">
+            <label>Subject You Teach</label>
+            <input id="teacherSubject" type="text">
+
+            <label>School Name</label>
+            <input id="schoolName" type="text">
+        </div>
+
+        <label>Password</label>
+        <input id="password" type="password" minlength="8" required>
+
+        <button type="submit">CREATE ACCOUNT</button>
+    </form>
+
+    <p id="registerMessage"></p>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="page hidden">
+    <h2>Login to StudyUg</h2>
+
+    <form id="loginForm">
+        <label>Full Name</label>
+        <input id="loginName" required>
+
+        <label>Password</label>
+        <input id="loginPassword" type="password" required>
+
+        <button type="submit">LOGIN</button>
+    </form>
+
+    <p id="loginMessage"></p>
+</section>
+
+<!-- LESSONS -->
+<section id="lessons" class="page hidden">
+    <h2>🎥 Search Teaching Videos</h2>
+
+    <p>Enter a topic to find educational videos.</p>
+
+    <input id="videoTopic"
+           placeholder="Example: Photosynthesis">
+
+    <button onclick="searchVideo()">SEARCH LESSON</button>
+
+    <div id="videoResults"></div>
+</section>
+
+<!-- PAST PAPERS -->
+<section id="papers" class="page hidden">
+    <h2>📝 Past Papers</h2>
+
+    <h3>Examination Resources</h3>
+
+    <div class="paper-links">
+        <a href="https://uneb.ac.ug/" target="_blank">PLE / UNEB</a>
+        <a href="https://uneb.ac.ug/" target="_blank">UCE</a>
+        <a href="https://uneb.ac.ug/" target="_blank">UACE</a>
+        <a href="https://ubteb.go.ug/" target="_blank">UBTEB Technical</a>
+        <a href="https://ubteb.go.ug/" target="_blank">UBTEB Business</a>
+    </div>
+
+    <h3>Teacher PDF Upload</h3>
+
+    <p>Teachers can select PDF revision papers.</p>
+
+    <input type="file" id="pdfUpload" accept=".pdf">
+
+    <button onclick="uploadPaper()">UPLOAD PDF</button>
+
+    <div id="paperList"></div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder" class="page hidden">
+    <h2>About The Founder</h2>
+
+    <div class="founder-card">
+        <h3>NTEBEKINE ALVIN</h3>
+        <p>Founder of StudyUg.</p>
+        <p>Country: Uganda 🇺🇬</p>
+
+        <p>
+            StudyUg was created with a vision of making
+            education easier and more accessible to students
+            across Uganda and Africa. He is a student in high school he visited schools like Kahunga primary school he later joined Green valley primary school sheema district for primary education he finished his primary at kinoni integrated primary school Rwampara joined kyamate secondary school Ntungamo and he later joined kinoni high school up to date contact him on 0747253284 for more.alvinntebekine123@gmail.com
+        </p>
+
+        <p><strong>Our Motto:</strong></p>
+        <h3>Learn Today, Lead Tomorrow!</h3>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 StudyUg. All Rights Reserved.</p>
+    <p>Made for Uganda and Africa 🌍</p>
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
